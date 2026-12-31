@@ -1,0 +1,853 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — From Chiro</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            script: ['"Great Vibes"', 'cursive'],
+          },
+          colors: {
+            obsidian: '#07080d',
+            velvet: '#0d101b',
+            champagne: '#e6c88a',
+            antique: '#b8934a',
+            ivory: '#f5f0e6',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 10%, #121629 0%, #0d101b 42%, #07080d 100%);
+      color: #f5f0e6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Glassmorphism panel with champagne gold edge */
+    .velvet-glass {
+      background: linear-gradient(150deg, rgba(13, 16, 27, 0.72), rgba(7, 8, 13, 0.84));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(230, 200, 138, 0.22);
+      box-shadow:
+        0 28px 65px -20px rgba(0, 0, 0, 0.85),
+        inset 0 1px 0 0 rgba(230, 200, 138, 0.1);
+    }
+
+    /* Champagne Gold Button / Seal */
+    .gold-btn {
+      background: linear-gradient(135deg, #f5e6c4 0%, #e6c88a 46%, #b8934a 100%);
+      color: #07080d;
+      box-shadow:
+        0 10px 30px -8px rgba(230, 200, 138, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease, filter 0.26s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow:
+        0 16px 38px -10px rgba(230, 200, 138, 0.58),
+        inset 0 1px 1px rgba(255, 255, 255, 0.72);
+    }
+
+    .gold-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    /* Minimal wax/gold emblem seal on cover */
+    .wax-seal {
+      background: radial-gradient(circle at 30% 25%, #f5e6c4 0%, #e6c88a 40%, #b8934a 100%);
+      box-shadow:
+        0 0 0 4px rgba(230, 200, 138, 0.14),
+        0 14px 30px rgba(0, 0, 0, 0.55),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65);
+    }
+
+    /* Hope orb states */
+    .hope-orb {
+      background: rgba(13, 16, 27, 0.65);
+      border: 1px solid rgba(230, 200, 138, 0.3);
+      color: #d6cfc2;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hope-orb:hover:not(.is-lit) {
+      border-color: rgba(230, 200, 138, 0.78);
+      color: #f5f0e6;
+      transform: translateY(-3px);
+    }
+
+    .hope-orb.is-lit {
+      background: radial-gradient(circle at 35% 30%, rgba(245, 230, 196, 0.36), rgba(230, 200, 138, 0.18) 65%, rgba(7, 8, 13, 0.7));
+      border-color: #e6c88a;
+      color: #f5f0e6;
+      box-shadow:
+        0 0 28px rgba(230, 200, 138, 0.44),
+        inset 0 0 14px rgba(245, 230, 196, 0.25);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardFlipIn {
+      from {
+        opacity: 0;
+        transform: perspective(700px) rotateX(8deg) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: perspective(700px) rotateX(0deg) translateY(0);
+      }
+    }
+
+    .reveal {
+      animation: fadeInUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .card-swap {
+      animation: cardFlipIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-champagne/25 selection:text-ivory">
+
+  <!-- Full-screen Interactive Canvas (Gold Dust + Fireworks + Launched Wishes) -->
+  <canvas id="skyCanvas" class="fixed inset-0 w-full h-full z-0 cursor-crosshair"></canvas>
+
+  <!-- Subtle Watermark -->
+  <div class="fixed bottom-4 right-5 z-0 pointer-events-none select-none font-serif tracking-[0.28em] text-[10px] sm:text-xs text-champagne/20">
+    CH. • 2027
+  </div>
+
+  <!-- PHASE 1: LUXURY COVER SCREEN -->
+  <section
+    id="coverScreen"
+    class="fixed inset-0 z-30 flex items-center justify-center px-5 transition-all duration-700"
+    style="background: radial-gradient(circle at 50% 25%, rgba(230, 200, 138, 0.08), transparent 55%), linear-gradient(165deg, #07080d 0%, #0d101b 58%, #07080d 100%);"
+  >
+    <div class="velvet-glass w-full max-w-md rounded-3xl p-8 sm:p-11 text-center relative overflow-hidden">
+      <!-- Subtle gold wax seal -->
+      <div class="wax-seal mx-auto mb-6 w-20 h-20 rounded-full flex flex-col items-center justify-center text-obsidian select-none">
+        <span class="font-serif text-lg font-bold tracking-wider leading-none">C</span>
+        <span class="text-[7px] uppercase tracking-[0.2em] font-semibold mt-1 opacity-90">Untuk Kamu</span>
+      </div>
+
+      <p class="text-[11px] uppercase tracking-[0.35em] text-champagne/80 font-medium mb-2">
+        Untuk Kamu
+      </p>
+
+      <h1 class="font-serif text-6xl sm:text-7xl font-semibold tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-[#f5e6c4] via-champagne to-antique mb-6 select-none">
+        2027
+      </h1>
+
+      <button
+        id="openLetterBtn"
+        type="button"
+        class="gold-btn w-full sm:w-auto px-8 py-3.5 rounded-full text-sm sm:text-[15px] font-semibold tracking-[0.04em]"
+      >
+        Buka Surat dari Chiro
+      </button>
+
+      <p class="mt-6 text-xs text-ivory/55 tracking-[0.14em] uppercase">
+        Specially curated by Chiro
+      </p>
+    </div>
+  </section>
+
+  <!-- PHASE 2: MAIN EXPERIENCE -->
+  <div id="mainExperience" class="relative z-10 hidden">
+
+    <!-- Top Minimal Bar -->
+    <header class="sticky top-0 z-20 px-4 sm:px-6 pt-4 pb-2 pointer-events-none">
+      <div class="max-w-3xl mx-auto flex items-center justify-between gap-2 velvet-glass rounded-full px-3.5 sm:px-5 py-2.5 pointer-events-auto">
+        <!-- Left: Glowing Recipient Badge -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne/10 border border-champagne/30">
+          <span class="w-1.5 h-1.5 rounded-full bg-champagne shadow-[0_0_8px_#e6c88a]"></span>
+          <span class="text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-champagne">
+            Untuk Kamu
+          </span>
+        </div>
+
+        <!-- Right: Utility Actions -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <button
+            id="soundToggleBtn"
+            type="button"
+            aria-label="Toggle suara"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian/60 hover:bg-obsidian border border-champagne/25 text-ivory/90 text-xs transition active:scale-95"
+          >
+            <span id="soundIcon">🔊</span>
+            <span id="soundLabel" class="hidden sm:inline">Suara</span>
+          </button>
+
+          <button
+            id="fireworksBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian/60 hover:bg-obsidian border border-champagne/25 text-champagne text-xs font-medium transition active:scale-95"
+          >
+            <span>✨</span>
+            <span class="hidden sm:inline">Fireworks</span>
+          </button>
+
+          <button
+            id="copyBtn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-champagne/15 hover:bg-champagne/25 border border-champagne/40 text-ivory text-xs font-medium transition active:scale-95"
+          >
+            <span>Copy</span>
+            <span class="hidden sm:inline">Pesan</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-2xl mx-auto px-5 sm:px-8 pt-10 pb-20 space-y-12 sm:space-y-16">
+
+      <!-- Friendship Milestone Strip -->
+      <section class="velvet-glass rounded-2xl p-5 sm:p-6 reveal">
+        <div class="grid grid-cols-3 divide-x divide-champagne/20 text-center">
+          <div class="px-2">
+            <p class="font-serif text-lg sm:text-2xl font-semibold text-champagne">2026 → 2027</p>
+            <p class="text-[11px] sm:text-xs text-ivory/70 mt-1 tracking-wide">Perjalanan Baru</p>
+          </div>
+          <div class="px-2">
+            <p class="font-serif text-lg sm:text-2xl font-semibold text-champagne">∞</p>
+            <p class="text-[11px] sm:text-xs text-ivory/70 mt-1 tracking-wide">Untuk Semua Teman Baik</p>
+          </div>
+          <div class="px-2">
+            <p class="font-serif text-lg sm:text-2xl font-semibold text-champagne">Chiro</p>
+            <p class="text-[11px] sm:text-xs text-ivory/70 mt-1 tracking-wide">Specially curated by Chiro</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Letter Card -->
+      <section class="velvet-glass rounded-3xl p-7 sm:p-12 reveal">
+        <div class="text-center mb-8">
+          <div class="w-12 h-px bg-gradient-to-r from-transparent via-champagne/75 to-transparent mx-auto mb-5"></div>
+          <h2 class="font-serif text-2xl sm:text-4xl font-semibold tracking-wide text-champagne">
+            HAPPY NEW YEAR 2027
+          </h2>
+          <div class="w-12 h-px bg-gradient-to-r from-transparent via-champagne/75 to-transparent mx-auto mt-5"></div>
+        </div>
+
+        <article class="space-y-5 text-ivory/90 text-[15px] sm:text-base font-light leading-[1.85]">
+          <p>
+            Terima kasih sudah mau menjadi bagian dari perjalananku sampai sejauh ini.
+          </p>
+          <p>
+            Awalnya aku mengira beberapa pertemuan hanya akan menjadi persinggahan singkat. Tapi nyatanya, kita masih di sini—berbagi cerita, saling mendengarkan, saling menguatkan, dan melewati berbagai lika-liku yang datang silih berganti.
+          </p>
+          <p>
+            Terima kasih sudah mau bertahan sampai hari ini. Terima kasih juga karena tidak menyerah menghadapi berbagai hal yang mungkin tidak selalu mudah. Dan yang paling penting, terima kasih banyak sudah hadir dan menjadi teman yang berarti.
+          </p>
+          <p>
+            Maaf kalau selama ini pernah ada kata, perilaku, atau sikapku yang kurang berkenan dan sempat menyakiti hatimu.
+          </p>
+          <p class="text-[#f5e6c4]">
+            <strong class="font-semibold text-champagne">Di tahun 2027 ini,</strong> semoga langkahmu selalu dimudahkan, hatimu selalu diberi ketenangan, dan setiap impian yang sedang kamu perjuangkan bisa terwujud satu per satu. Jangan ragu untuk istirahat saat lelah, tapi jangan pernah berhenti percaya pada dirimu sendiri. Mari kita jalani tahun yang baru dengan semangat baru, tawa yang lebih banyak, dan kenangan yang lebih indah.
+          </p>
+          <p class="font-medium text-champagne pt-1">
+            Selamat Tahun Baru!
+          </p>
+        </article>
+
+        <!-- Stylized Chiro Calligraphy Signature -->
+        <div class="mt-10 pt-7 border-t border-champagne/20 text-right">
+          <p class="font-script text-4xl sm:text-5xl text-champagne leading-none">— Chiro</p>
+          <p class="text-[11px] sm:text-xs text-ivory/55 mt-2 tracking-wide">
+            Curated with gratitude • 31 Des 2026 → 1 Jan 2027
+          </p>
+        </div>
+      </section>
+
+      <!-- Interactive Mini-Game: "Nyalakan 5 Harapan 2027" -->
+      <section class="text-center reveal">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-champagne/80 mb-2 font-medium">
+          Mini-Game Interaktif
+        </p>
+        <h3 class="font-serif text-2xl sm:text-3xl font-medium text-ivory mb-3">
+          Nyalakan 5 Harapan 2027
+        </h3>
+        <p id="wishStatusText" class="text-sm text-ivory/70 min-h-[24px] mb-8 max-w-md mx-auto">
+          Sentuh setiap lingkaran emas untuk menyalakan harapanmu di tahun 2027.
+        </p>
+
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-3.5 sm:gap-4 max-w-xl mx-auto">
+          <button type="button" data-orb="0" class="hope-orb aspect-square rounded-full flex flex-col items-center justify-center p-2 cursor-pointer">
+            <span class="text-[10px] tracking-[0.2em] text-champagne/75 mb-1">01</span>
+            <span class="text-xs sm:text-sm font-medium">Bahagia</span>
+          </button>
+
+          <button type="button" data-orb="1" class="hope-orb aspect-square rounded-full flex flex-col items-center justify-center p-2 cursor-pointer">
+            <span class="text-[10px] tracking-[0.2em] text-champagne/75 mb-1">02</span>
+            <span class="text-xs sm:text-sm font-medium">Sehat</span>
+          </button>
+
+          <button type="button" data-orb="2" class="hope-orb aspect-square rounded-full flex flex-col items-center justify-center p-2 cursor-pointer">
+            <span class="text-[10px] tracking-[0.2em] text-champagne/75 mb-1">03</span>
+            <span class="text-xs sm:text-sm font-medium">Tenang</span>
+          </button>
+
+          <button type="button" data-orb="3" class="hope-orb aspect-square rounded-full flex flex-col items-center justify-center p-2 cursor-pointer">
+            <span class="text-[10px] tracking-[0.2em] text-champagne/75 mb-1">04</span>
+            <span class="text-xs sm:text-sm font-medium">Sukses</span>
+          </button>
+
+          <button type="button" data-orb="4" class="hope-orb aspect-square rounded-full flex flex-col items-center justify-center p-2 cursor-pointer col-span-2 sm:col-span-1 w-24 sm:w-auto mx-auto sm:mx-0">
+            <span class="text-[10px] tracking-[0.2em] text-champagne/75 mb-1">05</span>
+            <span class="text-xs sm:text-sm font-medium">Kita</span>
+          </button>
+        </div>
+
+        <div id="allLitBadge" class="hidden mt-8 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-champagne/15 border border-champagne/45 text-champagne text-xs sm:text-sm font-medium shadow-[0_0_24px_rgba(230,200,138,0.2)]">
+          Semua harapan 2027 telah dinyalakan ✨
+        </div>
+      </section>
+
+      <!-- Surprise Vault ("Kapsul Kejutan") -->
+      <section class="velvet-glass rounded-3xl p-7 sm:p-10 text-center reveal">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[11px] uppercase tracking-[0.28em] text-champagne/80 font-medium">
+            Kapsul Kejutan
+          </span>
+          <span id="capsuleCounter" class="text-xs font-medium text-champagne/80 px-2.5 py-1 rounded-full bg-champagne/10 border border-champagne/25">
+            1/4
+          </span>
+        </div>
+
+        <div id="capsuleCardBody" class="min-h-[118px] flex flex-col items-center justify-center px-2 py-4">
+          <p id="capsuleTitle" class="text-xs uppercase tracking-[0.22em] text-antique font-semibold mb-2">
+            Pengingat Kecil
+          </p>
+          <p id="capsuleText" class="font-serif text-lg sm:text-xl text-ivory leading-relaxed max-w-lg">
+            “Pelan-pelan aja ya melangkahnya di 2027. Kamu nggak harus selalu sempurna—cukup terus tumbuh dan bangga sama prosesmu sendiri.”
+          </p>
+        </div>
+
+        <button
+          id="nextCapsuleBtn"
+          type="button"
+          class="mt-4 inline-flex items-center justify-center px-7 py-3 rounded-full bg-champagne/15 hover:bg-champagne/25 border border-champagne/40 text-champagne text-sm font-medium tracking-wide transition active:scale-95"
+        >
+          Buka Pesan Rahasia
+        </button>
+      </section>
+
+      <!-- Interactive Wish Input ("Tulis Harapanmu") -->
+      <section class="velvet-glass rounded-3xl p-7 sm:p-10 reveal">
+        <div class="text-center mb-6">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne/80 font-medium mb-2">
+            Kenangan 2027
+          </p>
+          <h3 class="font-serif text-2xl font-medium text-ivory">
+            Tulis Harapanmu
+          </h3>
+          <p class="text-xs sm:text-sm text-ivory/65 mt-1.5">
+            Tulis satu harapan singkat untuk 2027, lalu kirimkan ke langit bintang.
+          </p>
+        </div>
+
+        <form id="wishForm" class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="wishInput"
+            type="text"
+            maxlength="120"
+            placeholder="Contoh: Semoga lebih tenang dan semua impianku tercapai..."
+            class="flex-1 px-4 py-3 rounded-full bg-obsidian/80 border border-champagne/30 focus:border-champagne focus:outline-none text-sm text-ivory placeholder:text-ivory/35 transition"
+          />
+          <button
+            type="submit"
+            class="gold-btn px-6 py-3 rounded-full text-sm font-semibold whitespace-nowrap"
+          >
+            Kirim ke Bintang
+          </button>
+        </form>
+
+        <div id="savedWishWrap" class="hidden mt-6 p-4 rounded-2xl bg-champagne/8 border border-champagne/25 text-center">
+          <p class="text-[10px] uppercase tracking-[0.25em] text-champagne/75 mb-1.5">
+            Harapanmu yang Tersimpan
+          </p>
+          <p id="savedWishText" class="font-serif italic text-base sm:text-lg text-ivory/95"></p>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="pt-6 pb-4 text-center border-t border-champagne/15">
+        <p class="text-xs text-ivory/55 tracking-wide">
+          Crafted exclusively by <span class="text-champagne font-medium">Chiro</span> for a treasured friend
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Minimal Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-velvet/95 border border-champagne/40 text-champagne text-xs sm:text-sm tracking-wide shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3"
+  >
+    Pesan disalin
+  </div>
+
+  <script>
+    /**
+     * Web Audio API Gentle Chime Synthesizer
+     */
+    const ChimeAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+      }
+
+      function play(freq, duration = 0.85, volume = 0.08, type = 'triangle') {
+        if (muted) return;
+        try {
+          ensureCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        } catch (_) {
+          // Safe fallback if browser restricts audio
+        }
+      }
+
+      function chord(notes, spacing = 110, duration = 1.2) {
+        notes.forEach((n, i) => setTimeout(() => play(n, duration, 0.065, 'sine'), i * spacing));
+      }
+
+      function toggle() {
+        muted = !muted;
+        return muted;
+      }
+
+      return { play, chord, toggle };
+    })();
+
+    /**
+     * Interactive Canvas: Floating Gold Dust, Fireworks & Rising Wish Orbs
+     */
+    const SkyCanvas = (() => {
+      const canvas = document.getElementById('skyCanvas');
+      const ctx = canvas.getContext('2d');
+      let w = 0;
+      let h = 0;
+      let dust = [];
+      let sparks = [];
+      let risers = [];
+      let rafId = null;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(60, Math.floor((w * h) / 22000));
+        dust = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.45 + 0.4,
+          vy: -(Math.random() * 0.22 + 0.06),
+          vx: (Math.random() - 0.5) * 0.14,
+          alpha: Math.random() * 0.45 + 0.14,
+          phase: Math.random() * Math.PI * 2,
+        }));
+      }
+
+      function burst(x, y, count = 40, power = 3.8) {
+        const palette = ['#f5e6c4', '#e6c88a', '#b8934a', '#f5f0e6'];
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+          const speed = (Math.random() * 0.65 + 0.35) * power;
+          sparks.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            gravity: 0.04,
+            drag: 0.976,
+            size: Math.random() * 2 + 0.8,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            alpha: 1,
+            decay: Math.random() * 0.012 + 0.008,
+          });
+        }
+      }
+
+      function grandShow() {
+        const pts = [
+          [w * 0.2, h * 0.28],
+          [w * 0.8, h * 0.25],
+          [w * 0.5, h * 0.18],
+          [w * 0.35, h * 0.4],
+          [w * 0.65, h * 0.36],
+        ];
+        pts.forEach(([x, y], i) => setTimeout(() => burst(x, y, 52, 4.4), i * 260));
+      }
+
+      function launchWishOrb() {
+        risers.push({
+          x: w * 0.5 + (Math.random() - 0.5) * 80,
+          y: h * 0.85,
+          targetY: h * (0.2 + Math.random() * 0.15),
+          vy: -7.2,
+          radius: 4.5,
+        });
+      }
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+
+        // Floating gold dust
+        for (const d of dust) {
+          d.x += d.vx;
+          d.y += d.vy;
+          d.phase += 0.016;
+          if (d.y < -8) {
+            d.y = h + 8;
+            d.x = Math.random() * w;
+          }
+          ctx.globalAlpha = d.alpha * (0.65 + 0.35 * Math.sin(d.phase));
+          ctx.fillStyle = '#e6c88a';
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // Rising wish orbs
+        for (let i = risers.length - 1; i >= 0; i--) {
+          const r = risers[i];
+          r.y += r.vy;
+          r.x += Math.sin(r.y * 0.04) * 0.8;
+
+          ctx.globalAlpha = 0.95;
+          ctx.fillStyle = '#f5e6c4';
+          ctx.shadowColor = '#e6c88a';
+          ctx.shadowBlur = 16;
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.shadowBlur = 0;
+
+          if (r.y <= r.targetY) {
+            burst(r.x, r.y, 58, 4.6);
+            ChimeAudio.chord([523.25, 659.25, 783.99], 85, 1.0);
+            risers.splice(i, 1);
+          }
+        }
+
+        // Sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.vx *= s.drag;
+          s.vy = s.vy * s.drag + s.gravity;
+          s.x += s.vx;
+          s.y += s.vy;
+          s.alpha -= s.decay;
+
+          if (s.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = Math.max(0, s.alpha);
+          ctx.fillStyle = s.color;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        ctx.globalAlpha = 1;
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function init() {
+        resize();
+        window.addEventListener('resize', resize);
+        canvas.addEventListener('click', (e) => {
+          burst(e.clientX, e.clientY, 30, 3.2);
+          ChimeAudio.play(587.33 + Math.random() * 240, 0.5, 0.045, 'sine');
+        });
+        if (!rafId) loop();
+      }
+
+      return { init, burst, grandShow, launchWishOrb };
+    })();
+
+    /**
+     * Application Logic
+     */
+    (() => {
+      const coverScreen = document.getElementById('coverScreen');
+      const openLetterBtn = document.getElementById('openLetterBtn');
+      const mainExperience = document.getElementById('mainExperience');
+
+      const soundToggleBtn = document.getElementById('soundToggleBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      const fireworksBtn = document.getElementById('fireworksBtn');
+      const copyBtn = document.getElementById('copyBtn');
+
+      const orbs = document.querySelectorAll('[data-orb]');
+      const wishStatusText = document.getElementById('wishStatusText');
+      const allLitBadge = document.getElementById('allLitBadge');
+
+      const capsuleCounter = document.getElementById('capsuleCounter');
+      const capsuleCardBody = document.getElementById('capsuleCardBody');
+      const capsuleTitle = document.getElementById('capsuleTitle');
+      const capsuleText = document.getElementById('capsuleText');
+      const nextCapsuleBtn = document.getElementById('nextCapsuleBtn');
+
+      const wishForm = document.getElementById('wishForm');
+      const wishInput = document.getElementById('wishInput');
+      const savedWishWrap = document.getElementById('savedWishWrap');
+      const savedWishText = document.getElementById('savedWishText');
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      const WISH_STORAGE_KEY = 'chiro_ny2027_wish';
+
+      const orbWishes = [
+        'Semoga hal-hal kecil di 2027 selalu bikin kamu tersenyum tulus.',
+        'Semoga kamu selalu diberi tubuh yang sehat dan energi yang cukup setiap hari.',
+        'Semoga hati dan pikiranmu selalu tenang di tengah padatnya hari-harimu.',
+        'Semoga satu per satu impian dan usaha kerasmu berbuah manis di tahun ini.',
+        'Semoga pertemanan kita tetap hangat dan selalu jadi tempat pulang yang nyaman.',
+      ];
+
+      const risingScale = [440, 493.88, 554.37, 659.25, 783.99];
+      const litOrbs = new Set();
+
+      const capsules = [
+        {
+          title: 'Pengingat Kecil',
+          text: '“Pelan-pelan aja ya melangkahnya di 2027. Kamu nggak harus selalu sempurna—cukup terus tumbuh dan bangga sama prosesmu sendiri.”',
+        },
+        {
+          title: 'Kupon Peluk Virtual',
+          text: '“Berlaku kapan saja saat harimu terasa berat. Kamu boleh istirahat sejenak, tarik napas panjang, dan ingat kamu sudah berjuang hebat.”',
+        },
+        {
+          title: 'Tetap Jadi Diri Sendiri',
+          text: '“Jangan pernah merasa harus berubah demi orang lain. Versi terbaikmu adalah kamu yang tetap tulus, hangat, dan apa adanya.”',
+        },
+        {
+          title: 'Pesan Khusus dari Chiro',
+          text: '“Terima kasih sudah lahir dan ketemu aku di perjalanan hidup ini. Senang sekali bisa mengenalmu dan berjalan bersama sejauh ini. — Chiro”',
+        },
+      ];
+      let capsuleIdx = 0;
+
+      const fullCopyText = [
+        'HAPPY NEW YEAR 2027',
+        '',
+        'Terima kasih sudah mau menjadi bagian dari perjalananku sampai sejauh ini.',
+        '',
+        'Awalnya aku mengira beberapa pertemuan hanya akan menjadi persinggahan singkat. Tapi nyatanya, kita masih di sini—berbagi cerita, saling mendengarkan, saling menguatkan, dan melewati berbagai lika-liku yang datang silih berganti.',
+        '',
+        'Terima kasih sudah mau bertahan sampai hari ini. Terima kasih juga karena tidak menyerah menghadapi berbagai hal yang mungkin tidak selalu mudah. Dan yang paling penting, terima kasih banyak sudah hadir dan menjadi teman yang berarti.',
+        '',
+        'Maaf kalau selama ini pernah ada kata, perilaku, atau sikapku yang kurang berkenan dan sempat menyakiti hatimu.',
+        '',
+        'Di tahun 2027 ini, semoga langkahmu selalu dimudahkan, hatimu selalu diberi ketenangan, dan setiap impian yang sedang kamu perjuangkan bisa terwujud satu per satu. Jangan ragu untuk istirahat saat lelah, tapi jangan pernah berhenti percaya pada dirimu sendiri. Mari kita jalani tahun yang baru dengan semangat baru, tawa yang lebih banyak, dan kenangan yang lebih indah.',
+        '',
+        'Selamat Tahun Baru!',
+        '— Chiro',
+      ].join('\n');
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-3');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-3');
+        }, 2300);
+      }
+
+      function renderSavedWish() {
+        try {
+          const saved = localStorage.getItem(WISH_STORAGE_KEY);
+          if (saved && saved.trim()) {
+            savedWishText.textContent = `“${saved.trim()}”`;
+            savedWishWrap.classList.remove('hidden');
+          }
+        } catch (_) {
+          // Ignore storage errors
+        }
+      }
+
+      // Open Cover
+      openLetterBtn.addEventListener('click', () => {
+        ChimeAudio.chord([392, 493.88, 587.33, 783.99], 105, 1.35);
+        coverScreen.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+        mainExperience.classList.remove('hidden');
+        setTimeout(() => {
+          coverScreen.classList.add('hidden');
+          SkyCanvas.burst(window.innerWidth * 0.5, window.innerHeight * 0.25, 44, 3.8);
+        }, 620);
+      });
+
+      // Sound Toggle
+      soundToggleBtn.addEventListener('click', () => {
+        const isMuted = ChimeAudio.toggle();
+        soundIcon.textContent = isMuted ? '🔇' : '🔊';
+        soundLabel.textContent = isMuted ? 'Mati' : 'Suara';
+      });
+
+      // Fireworks Burst
+      fireworksBtn.addEventListener('click', () => {
+        ChimeAudio.chord([523.25, 659.25, 783.99, 1046.5], 95, 1.2);
+        SkyCanvas.grandShow();
+        showToast('Selamat Tahun Baru 2027 ✨');
+      });
+
+      // Copy Message
+      copyBtn.addEventListener('click', () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = fullCopyText;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          if (ok) {
+            ChimeAudio.play(783.99, 0.4, 0.06, 'sine');
+            showToast('Pesan dari Chiro disalin');
+          } else {
+            showToast('Gagal menyalin pesan');
+          }
+        } catch (_) {
+          showToast('Gagal menyalin pesan');
+        }
+      });
+
+      // Interactive Orbs: Nyalakan 5 Harapan 2027
+      orbs.forEach((orb) => {
+        orb.addEventListener('click', () => {
+          const idx = Number(orb.getAttribute('data-orb'));
+          const wasLit = litOrbs.has(idx);
+          litOrbs.add(idx);
+          orb.classList.add('is-lit');
+
+          wishStatusText.textContent = orbWishes[idx];
+          wishStatusText.classList.remove('text-ivory/70');
+          wishStatusText.classList.add('text-[#f5e6c4]');
+
+          const freq = risingScale[Math.min(litOrbs.size - 1, risingScale.length - 1)];
+          ChimeAudio.play(freq, 0.85, 0.08, 'triangle');
+
+          const rect = orb.getBoundingClientRect();
+          SkyCanvas.burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 22, 2.8);
+
+          if (!wasLit && litOrbs.size === 5) {
+            allLitBadge.classList.remove('hidden');
+            ChimeAudio.chord([523.25, 659.25, 783.99, 1046.5], 110, 1.4);
+            SkyCanvas.grandShow();
+          }
+        });
+      });
+
+      // Surprise Vault ("Kapsul Kejutan")
+      nextCapsuleBtn.addEventListener('click', () => {
+        capsuleIdx = (capsuleIdx + 1) % capsules.length;
+        const item = capsules[capsuleIdx];
+        capsuleCounter.textContent = `${capsuleIdx + 1}/${capsules.length}`;
+        capsuleTitle.textContent = item.title;
+        capsuleText.textContent = item.text;
+
+        capsuleCardBody.classList.remove('card-swap');
+        void capsuleCardBody.offsetWidth;
+        capsuleCardBody.classList.add('card-swap');
+        ChimeAudio.play(659.25, 0.65, 0.06, 'sine');
+      });
+
+      // Interactive Wish Input ("Tulis Harapanmu")
+      wishForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const value = wishInput.value.trim();
+        if (!value) {
+          showToast('Tulis harapan singkatmu dulu ya');
+          return;
+        }
+        try {
+          localStorage.setItem(WISH_STORAGE_KEY, value);
+        } catch (_) {
+          // Ignore storage errors
+        }
+        savedWishText.textContent = `“${value}”`;
+        savedWishWrap.classList.remove('hidden');
+        wishInput.value = '';
+        SkyCanvas.launchWishOrb();
+        showToast('Harapanmu dikirim ke bintang ✨');
+      });
+
+      window.addEventListener('load', () => {
+        SkyCanvas.init();
+        renderSavedWish();
+      });
+    })();
+  </script>
+</body>
+</html>
+```
