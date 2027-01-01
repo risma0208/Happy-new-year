@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Happy New Year 2027 — From Chiro</title>
+  <title>Happy New Year 2027 — Untuk Kamu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,15 +45,42 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* Warm golden ambient lantern glow overlay */
+    #ambientLampOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      background:
+        radial-gradient(circle at 50% 14%, rgba(255, 206, 122, 0.24) 0%, rgba(230, 178, 92, 0.1) 36%, transparent 72%),
+        radial-gradient(circle at 50% 78%, rgba(214, 148, 68, 0.14) 0%, transparent 62%);
+      mix-blend-mode: screen;
+    }
+
+    body.lamp-on #ambientLampOverlay {
+      opacity: 1;
+    }
+
+    body.lamp-on .velvet-glass {
+      border-color: rgba(245, 206, 134, 0.36);
+      box-shadow:
+        0 28px 65px -20px rgba(0, 0, 0, 0.8),
+        0 0 42px -12px rgba(235, 180, 96, 0.22),
+        inset 0 1px 0 0 rgba(245, 224, 176, 0.18);
+    }
+
     /* Glassmorphism panel with champagne gold edge */
     .velvet-glass {
-      background: linear-gradient(150deg, rgba(13, 16, 27, 0.72), rgba(7, 8, 13, 0.84));
+      background: linear-gradient(150deg, rgba(13, 16, 27, 0.76), rgba(7, 8, 13, 0.88));
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(230, 200, 138, 0.22);
       box-shadow:
         0 28px 65px -20px rgba(0, 0, 0, 0.85),
         inset 0 1px 0 0 rgba(230, 200, 138, 0.1);
+      transition: border-color 0.5s ease, box-shadow 0.5s ease;
     }
 
     /* Champagne Gold Button / Seal */
@@ -79,7 +105,7 @@
       transform: translateY(0) scale(0.98);
     }
 
-    /* Minimal wax/gold emblem seal on cover */
+    /* Minimal gold emblem seal on cover */
     .wax-seal {
       background: radial-gradient(circle at 30% 25%, #f5e6c4 0%, #e6c88a 40%, #b8934a 100%);
       box-shadow:
@@ -145,8 +171,11 @@
 </head>
 <body class="font-sans antialiased selection:bg-champagne/25 selection:text-ivory">
 
-  <!-- Full-screen Interactive Canvas (Gold Dust + Fireworks + Launched Wishes) -->
+  <!-- Full-screen Interactive Canvas (Gold Dust + Fireworks + Rising Wish Orbs) -->
   <canvas id="skyCanvas" class="fixed inset-0 w-full h-full z-0 cursor-crosshair"></canvas>
+
+  <!-- Warm Golden Ambient Lantern Glow Layer -->
+  <div id="ambientLampOverlay" aria-hidden="true"></div>
 
   <!-- Subtle Watermark -->
   <div class="fixed bottom-4 right-5 z-0 pointer-events-none select-none font-serif tracking-[0.28em] text-[10px] sm:text-xs text-champagne/20">
@@ -160,10 +189,10 @@
     style="background: radial-gradient(circle at 50% 25%, rgba(230, 200, 138, 0.08), transparent 55%), linear-gradient(165deg, #07080d 0%, #0d101b 58%, #07080d 100%);"
   >
     <div class="velvet-glass w-full max-w-md rounded-3xl p-8 sm:p-11 text-center relative overflow-hidden">
-      <!-- Subtle gold wax seal -->
+      <!-- Gold seal with CH. / 2027 -->
       <div class="wax-seal mx-auto mb-6 w-20 h-20 rounded-full flex flex-col items-center justify-center text-obsidian select-none">
-        <span class="font-serif text-lg font-bold tracking-wider leading-none">C</span>
-        <span class="text-[7px] uppercase tracking-[0.2em] font-semibold mt-1 opacity-90">Untuk Kamu</span>
+        <span class="font-serif text-lg font-bold tracking-wider leading-none">CH.</span>
+        <span class="text-[8px] uppercase tracking-[0.22em] font-semibold mt-1 opacity-90">2027</span>
       </div>
 
       <p class="text-[11px] uppercase tracking-[0.35em] text-champagne/80 font-medium mb-2">
@@ -191,23 +220,23 @@
   <!-- PHASE 2: MAIN EXPERIENCE -->
   <div id="mainExperience" class="relative z-10 hidden">
 
-    <!-- Top Minimal Bar -->
+    <!-- Top Minimal Navigation Bar -->
     <header class="sticky top-0 z-20 px-4 sm:px-6 pt-4 pb-2 pointer-events-none">
       <div class="max-w-3xl mx-auto flex items-center justify-between gap-2 velvet-glass rounded-full px-3.5 sm:px-5 py-2.5 pointer-events-auto">
-        <!-- Left: Glowing Recipient Badge -->
-        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne/10 border border-champagne/30">
+        <!-- Left: Recipient Badge -->
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-champagne/10 border border-champagne/30 shrink-0">
           <span class="w-1.5 h-1.5 rounded-full bg-champagne shadow-[0_0_8px_#e6c88a]"></span>
           <span class="text-[11px] sm:text-xs font-medium tracking-[0.12em] uppercase text-champagne">
             Untuk Kamu
           </span>
         </div>
 
-        <!-- Right: Utility Actions -->
+        <!-- Right: Audio, Fireworks, and Ambient Lamp Controls -->
         <div class="flex items-center gap-1.5 sm:gap-2">
           <button
             id="soundToggleBtn"
             type="button"
-            aria-label="Toggle suara"
+            aria-label="Toggle suara lonceng"
             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-obsidian/60 hover:bg-obsidian border border-champagne/25 text-ivory/90 text-xs transition active:scale-95"
           >
             <span id="soundIcon">🔊</span>
@@ -224,12 +253,13 @@
           </button>
 
           <button
-            id="copyBtn"
+            id="lampToggleBtn"
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-champagne/15 hover:bg-champagne/25 border border-champagne/40 text-ivory text-xs font-medium transition active:scale-95"
+            aria-pressed="false"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-champagne/15 hover:bg-champagne/25 border border-champagne/40 text-champagne text-xs font-medium transition active:scale-95"
           >
-            <span>Copy</span>
-            <span class="hidden sm:inline">Pesan</span>
+            <span id="lampIcon">🏮</span>
+            <span id="lampLabel">Lampu</span>
           </button>
         </div>
       </div>
@@ -237,7 +267,7 @@
 
     <main class="max-w-2xl mx-auto px-5 sm:px-8 pt-10 pb-20 space-y-12 sm:space-y-16">
 
-      <!-- Friendship Milestone Strip -->
+      <!-- Milestone Strip -->
       <section class="velvet-glass rounded-2xl p-5 sm:p-6 reveal">
         <div class="grid grid-cols-3 divide-x divide-champagne/20 text-center">
           <div class="px-2">
@@ -290,7 +320,7 @@
         <div class="mt-10 pt-7 border-t border-champagne/20 text-right">
           <p class="font-script text-4xl sm:text-5xl text-champagne leading-none">— Chiro</p>
           <p class="text-[11px] sm:text-xs text-ivory/55 mt-2 tracking-wide">
-            Curated with gratitude • 31 Des 2026 → 1 Jan 2027
+            Curated with gratitude • 2026 → 2027
           </p>
         </div>
       </section>
@@ -368,40 +398,54 @@
         </button>
       </section>
 
-      <!-- Interactive Wish Input ("Tulis Harapanmu") -->
+      <!-- Interactive Wish Input ("Tulis Harapanmu" - Local Storage Only UI) -->
       <section class="velvet-glass rounded-3xl p-7 sm:p-10 reveal">
-        <div class="text-center mb-6">
-          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne/80 font-medium mb-2">
-            Kenangan 2027
+        <div class="text-left mb-6">
+          <p class="text-[11px] uppercase tracking-[0.28em] text-champagne/80 font-medium mb-1.5">
+            Catatan Pribadi 2027
           </p>
           <h3 class="font-serif text-2xl font-medium text-ivory">
             Tulis Harapanmu
           </h3>
-          <p class="text-xs sm:text-sm text-ivory/65 mt-1.5">
-            Tulis satu harapan singkat untuk 2027, lalu kirimkan ke langit bintang.
+          <p class="text-xs sm:text-sm text-ivory/65 mt-1">
+            Harapan tersimpan di storagemu
           </p>
         </div>
 
-        <form id="wishForm" class="flex flex-col sm:flex-row gap-3">
+        <form id="wishForm" class="space-y-3">
           <input
-            id="wishInput"
+            id="wishNameInput"
             type="text"
-            maxlength="120"
-            placeholder="Contoh: Semoga lebih tenang dan semua impianku tercapai..."
-            class="flex-1 px-4 py-3 rounded-full bg-obsidian/80 border border-champagne/30 focus:border-champagne focus:outline-none text-sm text-ivory placeholder:text-ivory/35 transition"
+            maxlength="60"
+            placeholder="Nama kamu (opsional)"
+            class="w-full px-4 py-3 rounded-2xl bg-obsidian/80 border border-champagne/25 focus:border-champagne focus:outline-none text-sm text-ivory placeholder:text-ivory/35 transition"
           />
-          <button
-            type="submit"
-            class="gold-btn px-6 py-3 rounded-full text-sm font-semibold whitespace-nowrap"
-          >
-            Kirim ke Bintang
-          </button>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="wishInput"
+              type="text"
+              maxlength="240"
+              placeholder="Contoh: Semoga lebih tenang dan semua impianku tercapai..."
+              class="flex-1 px-4 py-3 rounded-2xl sm:rounded-full bg-obsidian/80 border border-champagne/30 focus:border-champagne focus:outline-none text-sm text-ivory placeholder:text-ivory/35 transition"
+            />
+            <button
+              id="wishSubmitBtn"
+              type="submit"
+              class="gold-btn px-6 py-3 rounded-full text-sm font-semibold whitespace-nowrap disabled:opacity-60"
+            >
+              Simpan Harapan
+            </button>
+          </div>
         </form>
 
-        <div id="savedWishWrap" class="hidden mt-6 p-4 rounded-2xl bg-champagne/8 border border-champagne/25 text-center">
+        <p id="wishFeedbackText" class="mt-3 text-xs text-ivory/70 min-h-[18px]"></p>
+
+        <!-- Only displays THIS visitor's own saved wish -->
+        <div id="savedWishWrap" class="hidden mt-5 p-4 rounded-2xl bg-champagne/8 border border-champagne/25 text-center">
           <p class="text-[10px] uppercase tracking-[0.25em] text-champagne/75 mb-1.5">
-            Harapanmu yang Tersimpan
+            Tersimpan di storagemu
           </p>
+          <p id="savedWishMeta" class="text-[11px] text-ivory/60 mb-1"></p>
           <p id="savedWishText" class="font-serif italic text-base sm:text-lg text-ivory/95"></p>
         </div>
       </section>
@@ -422,10 +466,16 @@
     aria-live="polite"
     class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-velvet/95 border border-champagne/40 text-champagne text-xs sm:text-sm tracking-wide shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3"
   >
-    Pesan disalin
+    Tersimpan di HP-mu
   </div>
 
   <script>
+    /**
+     * Silent endpoint for background submission when configured.
+     * Set to your deployed Google Apps Script Web App URL ending in /exec if desired.
+     */
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwHtny_zXWOm8mWQJUZTyGhhfjh7OMYZmtbGEOkye3optLDoz1Qca5z6piiVY_YSrw8Lw/exec';
+
     /**
      * Web Audio API Gentle Chime Synthesizer
      */
@@ -554,7 +604,6 @@
       function loop() {
         ctx.clearRect(0, 0, w, h);
 
-        // Floating gold dust
         for (const d of dust) {
           d.x += d.vx;
           d.y += d.vy;
@@ -570,7 +619,6 @@
           ctx.fill();
         }
 
-        // Rising wish orbs
         for (let i = risers.length - 1; i >= 0; i--) {
           const r = risers[i];
           r.y += r.vy;
@@ -592,7 +640,6 @@
           }
         }
 
-        // Sparks
         for (let i = sparks.length - 1; i >= 0; i--) {
           const s = sparks[i];
           s.vx *= s.drag;
@@ -641,7 +688,9 @@
       const soundIcon = document.getElementById('soundIcon');
       const soundLabel = document.getElementById('soundLabel');
       const fireworksBtn = document.getElementById('fireworksBtn');
-      const copyBtn = document.getElementById('copyBtn');
+      const lampToggleBtn = document.getElementById('lampToggleBtn');
+      const lampIcon = document.getElementById('lampIcon');
+      const lampLabel = document.getElementById('lampLabel');
 
       const orbs = document.querySelectorAll('[data-orb]');
       const wishStatusText = document.getElementById('wishStatusText');
@@ -654,14 +703,19 @@
       const nextCapsuleBtn = document.getElementById('nextCapsuleBtn');
 
       const wishForm = document.getElementById('wishForm');
+      const wishNameInput = document.getElementById('wishNameInput');
       const wishInput = document.getElementById('wishInput');
+      const wishSubmitBtn = document.getElementById('wishSubmitBtn');
+      const wishFeedbackText = document.getElementById('wishFeedbackText');
       const savedWishWrap = document.getElementById('savedWishWrap');
+      const savedWishMeta = document.getElementById('savedWishMeta');
       const savedWishText = document.getElementById('savedWishText');
 
       const toast = document.getElementById('toast');
       let toastTimer = null;
+      let lampOn = false;
 
-      const WISH_STORAGE_KEY = 'chiro_ny2027_wish';
+      const WISH_STORAGE_KEY = 'chiro_ny2027_own_wish';
 
       const orbWishes = [
         'Semoga hal-hal kecil di 2027 selalu bikin kamu tersenyum tulus.',
@@ -689,27 +743,10 @@
         },
         {
           title: 'Pesan Khusus dari Chiro',
-          text: '“Terima kasih sudah lahir dan ketemu aku di perjalanan hidup ini. Senang sekali bisa mengenalmu dan berjalan bersama sejauh ini. — Chiro”',
+          text: '“Terima kasih sudah hadir dan menjadi bagian dari perjalanan hidup ini. Senang sekali bisa mengenalmu dan melangkah bersama sejauh ini. — Chiro”',
         },
       ];
       let capsuleIdx = 0;
-
-      const fullCopyText = [
-        'HAPPY NEW YEAR 2027',
-        '',
-        'Terima kasih sudah mau menjadi bagian dari perjalananku sampai sejauh ini.',
-        '',
-        'Awalnya aku mengira beberapa pertemuan hanya akan menjadi persinggahan singkat. Tapi nyatanya, kita masih di sini—berbagi cerita, saling mendengarkan, saling menguatkan, dan melewati berbagai lika-liku yang datang silih berganti.',
-        '',
-        'Terima kasih sudah mau bertahan sampai hari ini. Terima kasih juga karena tidak menyerah menghadapi berbagai hal yang mungkin tidak selalu mudah. Dan yang paling penting, terima kasih banyak sudah hadir dan menjadi teman yang berarti.',
-        '',
-        'Maaf kalau selama ini pernah ada kata, perilaku, atau sikapku yang kurang berkenan dan sempat menyakiti hatimu.',
-        '',
-        'Di tahun 2027 ini, semoga langkahmu selalu dimudahkan, hatimu selalu diberi ketenangan, dan setiap impian yang sedang kamu perjuangkan bisa terwujud satu per satu. Jangan ragu untuk istirahat saat lelah, tapi jangan pernah berhenti percaya pada dirimu sendiri. Mari kita jalani tahun yang baru dengan semangat baru, tawa yang lebih banyak, dan kenangan yang lebih indah.',
-        '',
-        'Selamat Tahun Baru!',
-        '— Chiro',
-      ].join('\n');
 
       function showToast(message) {
         toast.textContent = message;
@@ -719,18 +756,25 @@
         toastTimer = setTimeout(() => {
           toast.classList.remove('opacity-100', 'translate-y-0');
           toast.classList.add('opacity-0', 'translate-y-3');
-        }, 2300);
+        }, 2400);
       }
 
-      function renderSavedWish() {
+      function renderOwnSavedWish() {
         try {
-          const saved = localStorage.getItem(WISH_STORAGE_KEY);
-          if (saved && saved.trim()) {
-            savedWishText.textContent = `“${saved.trim()}”`;
+          const raw = localStorage.getItem(WISH_STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.harapan) {
+            const namePart = parsed.nama ? parsed.nama : 'Anonim';
+            const timePart = parsed.timestamp
+              ? new Date(parsed.timestamp).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' })
+              : '';
+            savedWishMeta.textContent = timePart ? `${namePart} • ${timePart}` : namePart;
+            savedWishText.textContent = `“${parsed.harapan}”`;
             savedWishWrap.classList.remove('hidden');
           }
         } catch (_) {
-          // Ignore storage errors
+          // Ignore malformed local data
         }
       }
 
@@ -759,27 +803,15 @@
         showToast('Selamat Tahun Baru 2027 ✨');
       });
 
-      // Copy Message
-      copyBtn.addEventListener('click', () => {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = fullCopyText;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          if (ok) {
-            ChimeAudio.play(783.99, 0.4, 0.06, 'sine');
-            showToast('Pesan dari Chiro disalin');
-          } else {
-            showToast('Gagal menyalin pesan');
-          }
-        } catch (_) {
-          showToast('Gagal menyalin pesan');
-        }
+      // Ambient Lamp / Warm Lantern Toggle
+      lampToggleBtn.addEventListener('click', () => {
+        lampOn = !lampOn;
+        document.body.classList.toggle('lamp-on', lampOn);
+        lampToggleBtn.setAttribute('aria-pressed', String(lampOn));
+        lampIcon.textContent = lampOn ? '🕯️' : '🏮';
+        lampLabel.textContent = lampOn ? 'Lampu Hangat' : 'Lampu';
+        ChimeAudio.play(lampOn ? 587.33 : 440, 0.55, 0.055, 'sine');
+        showToast(lampOn ? 'Lampu hangat dinyalakan' : 'Lampu hangat dimatikan');
       });
 
       // Interactive Orbs: Nyalakan 5 Harapan 2027
@@ -822,31 +854,61 @@
         ChimeAudio.play(659.25, 0.65, 0.06, 'sine');
       });
 
-      // Interactive Wish Input ("Tulis Harapanmu")
-      wishForm.addEventListener('submit', (e) => {
+      // Wish Submission: Save ONLY this visitor's own wish in localStorage + silent POST if configured
+      wishForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const value = wishInput.value.trim();
-        if (!value) {
+        const nama = wishNameInput.value.trim() || 'Anonim';
+        const harapan = wishInput.value.trim();
+
+        if (!harapan) {
           showToast('Tulis harapan singkatmu dulu ya');
           return;
         }
+
+        const payload = {
+          nama,
+          harapan,
+          timestamp: new Date().toISOString(),
+        };
+
         try {
-          localStorage.setItem(WISH_STORAGE_KEY, value);
+          localStorage.setItem(WISH_STORAGE_KEY, JSON.stringify(payload));
         } catch (_) {
           // Ignore storage errors
         }
-        savedWishText.textContent = `“${value}”`;
-        savedWishWrap.classList.remove('hidden');
+        renderOwnSavedWish();
+
         wishInput.value = '';
         SkyCanvas.launchWishOrb();
-        showToast('Harapanmu dikirim ke bintang ✨');
+        wishFeedbackText.textContent = 'Harapan tersimpan di HP-mu / storage browser kamu.';
+        wishFeedbackText.className = 'mt-3 text-xs text-champagne/90 min-h-[18px]';
+        showToast('Tersimpan di HP-mu');
+
+        const endpoint = typeof GOOGLE_SCRIPT_URL === 'string' ? GOOGLE_SCRIPT_URL.trim() : '';
+        if (endpoint) {
+          wishSubmitBtn.disabled = true;
+          try {
+            await fetch(endpoint, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: {
+                'Content-Type': 'text/plain;charset=utf-8',
+              },
+              body: JSON.stringify(payload),
+            });
+          } catch (_) {
+            // Silent failure; local storage already succeeded
+          } finally {
+            wishSubmitBtn.disabled = false;
+          }
+        }
       });
 
       window.addEventListener('load', () => {
         SkyCanvas.init();
-        renderSavedWish();
+        renderOwnSavedWish();
       });
     })();
   </script>
 </body>
-</htm>
+</html>
